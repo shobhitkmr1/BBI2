@@ -16,7 +16,7 @@ public partial class Register1 : System.Web.UI.Page
     {
         if (CheckBox1.Checked == true)
         {
-            SqlConnection con = new SqlConnection("Data Source=Data Source=DESKTOP-B7G1714\\SHOBHIT;Initial Catalog=Database;Integrated Security=True");
+            SqlConnection con = new SqlConnection(System.Web.Configuration.WebConfigurationManager.ConnectionStrings["DatabaseConnectionString"].ConnectionString);
             con.Open();
             SqlCommand com = new SqlCommand("Insert into register(fname,pass,email,dob,bgroup,how,m_num,adress,city)values('" + TextBox1.Text + "','" + TextBox2.Text + "','" + TextBox3.Text + "','" + TextBox5.Text + "','" + DropDownList1.SelectedItem.Text + "','" + DropDownList2.SelectedItem.Text + "','" + TextBox9.Text + "','" + TextBox10.Text + "','" + DropDownList3.SelectedItem.Text + "'  )", con);
             com.ExecuteNonQuery();

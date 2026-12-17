@@ -17,7 +17,7 @@ An ASP.NET Web Forms (.NET Framework 4.5) website for connecting blood donors an
 
 Local `.mdf`/`.ldf` files under `App_Data/` are excluded via `.gitignore`. To run the site locally with SQL Server:
 
-1. Create a database named `Database` and update the connection string in `Web.config` (and code-behind files if needed).
+1. Create or attach `App_Data/Database.mdf` in SQL Server LocalDB (`(LocalDB)\MSSQLLocalDB`), or update `DatabaseConnectionString` in `Web.config` (all code-behind pages read it from `Web.config`).
 2. Create the two tables used by the application:
    - `register` (`fname`, `pass`, `email`, `dob`, `bgroup`, `how`, `m_num`, `adress`, `city`)
    - `request` (`pname`, `bgroup`, `city`, `dname`, `haddress`, `cname`, `c_id`, `c_no`, `req`)

@@ -14,7 +14,7 @@ public partial class Login : System.Web.UI.Page
     }
     protected void ImageButton1_Click(object sender, ImageClickEventArgs e)
     {
-        SqlConnection con = new SqlConnection("Data Source=Data Source=DESKTOP-B7G1714\\SHOBHIT;Initial Catalog=Database;Integrated Security=True");
+        SqlConnection con = new SqlConnection(System.Web.Configuration.WebConfigurationManager.ConnectionStrings["DatabaseConnectionString"].ConnectionString);
         con.Open();
         SqlCommand com = new SqlCommand("select * from register where email='" + TextBox1.Text + "' and pass='" + TextBox2.Text + "'", con);
 

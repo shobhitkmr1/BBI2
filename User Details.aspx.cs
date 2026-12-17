@@ -14,7 +14,7 @@ public partial class Blood_Requests : System.Web.UI.Page
     }
     protected void Button1_Click(object sender, EventArgs e)
     {
-        SqlConnection con = new SqlConnection("Data Source=Data Source=DESKTOP-B7G1714\\SHOBHIT;Initial Catalog=Database;Integrated Security=True");
+        SqlConnection con = new SqlConnection(System.Web.Configuration.WebConfigurationManager.ConnectionStrings["DatabaseConnectionString"].ConnectionString);
         con.Open();
         SqlCommand com = new SqlCommand("Update register set pass=('"+ TextBox1.Text +"') where email like ('" + TextBox3.Text + "'  ) and pass like ('" + TextBox4.Text + "')", con);
         com.ExecuteNonQuery();

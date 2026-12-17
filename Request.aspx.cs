@@ -16,7 +16,7 @@ public partial class Request1 : System.Web.UI.Page
     {
         if (CheckBox1.Checked == true)
         {
-            SqlConnection con = new SqlConnection("Data Source=DESKTOP-B7G1714\\SHOBHIT;Initial Catalog=Database;Integrated Security=True");
+            SqlConnection con = new SqlConnection(System.Web.Configuration.WebConfigurationManager.ConnectionStrings["DatabaseConnectionString"].ConnectionString);
             con.Open();
             SqlCommand com = new SqlCommand("Insert into request(pname,bgroup,city,dname,haddress,cname,c_id,c_no,req)values('" + TextBox5.Text + "','" + DropDownList1.SelectedItem.Text + "','" + DropDownList2.SelectedItem.Text + "','" + TextBox4.Text + "','" + TextBox6.Text + "','" + TextBox1.Text + "','" + TextBox2.Text + "','" + TextBox3.Text + "','" + TextBox7.Text + "'  )", con);
             com.ExecuteNonQuery();

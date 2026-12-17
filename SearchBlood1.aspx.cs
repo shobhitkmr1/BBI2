@@ -15,7 +15,7 @@ public partial class SearchBlood1 : System.Web.UI.Page
     protected void ImageButton1_Click(object sender, ImageClickEventArgs e)
     {
 
-        SqlConnection Cn = new SqlConnection("Data Source=Data Source=DESKTOP-B7G1714\\SHOBHIT;Initial Catalog=Database;Integrated Security=True");
+        SqlConnection Cn = new SqlConnection(System.Web.Configuration.WebConfigurationManager.ConnectionStrings["DatabaseConnectionString"].ConnectionString);
 
         string query = ("SELECT * FROM register WHERE bgroup='" + DropDownList1.SelectedItem.Text + "' and city='" + DropDownList2.SelectedItem.Text +"' ");
 
