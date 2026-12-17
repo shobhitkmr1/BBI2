@@ -1,0 +1,12 @@
+* text=auto
+
+*.aspx     text eol=crlf
+*.master   text eol=crlf
+*.cs       text eol=crlf
+*.config   text eol=crlf
+*.css      text eol=lf
+*.html     text eol=lf
+*.md       text eol=lf
+*.sql      text eol=lf
+*.png      binary
+*.jpg      binary

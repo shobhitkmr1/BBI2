@@ -1,32 +1,49 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Data.SqlClient;
-using System.Linq;
-using System.Web;
-using System.Web.UI;
-using System.Web.UI.WebControls;
 
 public partial class Login : System.Web.UI.Page
 {
     protected void Page_Load(object sender, EventArgs e)
     {
+        if (Session[DbHelper.SessionUserEmailKey] != null)
+        {
+            DbHelper.SafeRedirect(this, "User Details.aspx");
+            return;
+        }
 
+        if (!IsPostBack && Request.QueryString["registered"] == "1")
+        {
+            DbHelper.ShowAlert(lblMessage, "Registration successful! You can now log in.", false);
+        }
     }
-    protected void ImageButton1_Click(object sender, ImageClickEventArgs e)
-    {
-        SqlConnection con = new SqlConnection(System.Web.Configuration.WebConfigurationManager.ConnectionStrings["DatabaseConnectionString"].ConnectionString);
-        con.Open();
-        SqlCommand com = new SqlCommand("select * from register where email='" + TextBox1.Text + "' and pass='" + TextBox2.Text + "'", con);
 
-        SqlDataReader dtr = com.ExecuteReader();
-        if (dtr.HasRows)
+    protected void btnLogin_Click(object sender, EventArgs e)
+    {
+        string email = TextBox1.Text.Trim();
+        string password = TextBox2.Text;
+
+        if (string.IsNullOrEmpty(email) || string.IsNullOrEmpty(password))
         {
-            Response.Redirect("User Details.aspx");
+            DbHelper.ShowAlert(lblMessage, "Please enter both email and password.", true);
+            return;
         }
-        else
+
+        using (SqlConnection con = DbHelper.CreateConnection())
+        using (SqlCommand com = new SqlCommand("SELECT email FROM register WHERE email = @email AND pass = @pass", con))
         {
-            Response.Write("<script>window.alert('Check whether Email or Password is incorect!!!');;</script>");
+            com.Parameters.AddWithValue("@email", email);
+            com.Parameters.AddWithValue("@pass", password);
+            con.Open();
+
+            object result = com.ExecuteScalar();
+            if (result != null)
+            {
+                Session[DbHelper.SessionUserEmailKey] = Convert.ToString(result);
+                DbHelper.SafeRedirect(this, "User Details.aspx");
+                return;
+            }
         }
-        con.Close();
+
+        DbHelper.ShowAlert(lblMessage, "Check whether Email or Password is incorrect.", true);
     }
 }

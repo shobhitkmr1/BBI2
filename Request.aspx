@@ -1,169 +1,68 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/BBI.master" AutoEventWireup="true" CodeFile="Request.aspx.cs" Inherits="Request1" %>
+﻿<%@ Page Title="Request Blood" Language="C#" MasterPageFile="~/BBI.master" AutoEventWireup="true" CodeFile="Request.aspx.cs" Inherits="Request1" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" Runat="Server">
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" Runat="Server">
+    <section class="card">
+        <h1 class="page-title">Request Blood</h1>
+        <asp:Label ID="lblMessage" runat="server" Visible="false" />
 
-     <div style="height: 901px;  margin-left: 238px;">
-    
-        <br />
-<font size="6" Face="verdana">Request Blood</font>
-            
-            <br />
-        <br />
-
-    <fieldset style="width:654px; height: 377px;">
-        <legend><font size="3" face="arial" color="#D6351E"  ><b>&nbsp; Patient Details &nbsp</b></font></legend>
-         <br />
-        &nbsp;&nbsp;&nbsp;
-
-        <font size="3" face="arial">Patient Name*</font> 
-        
-        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <font size="3" face="arial">Blood Group* </font>
-        <br />
-&nbsp;&nbsp;&nbsp;
-        <asp:TextBox ID="TextBox5" runat="server" Height="35px" Width="240px"></asp:TextBox>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-             <asp:DropDownList ID="DropDownList1" runat="server" Height="35px" Width="240px">
-                 <asp:ListItem>Select</asp:ListItem>
-                 <asp:ListItem>A</asp:ListItem>
-                 <asp:ListItem>A+</asp:ListItem>
-                 <asp:ListItem>A-</asp:ListItem>
-                 <asp:ListItem>B+</asp:ListItem>
-                 <asp:ListItem>B-</asp:ListItem>
-                 <asp:ListItem>O+</asp:ListItem>
-                 <asp:ListItem>O-</asp:ListItem>
-                 <asp:ListItem>AB+</asp:ListItem>
-                 <asp:ListItem>AB-</asp:ListItem>
-             </asp:DropDownList>
-
-
-
-
-        <br />
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-        &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;
-        
-
-        <br />
-        <br />
-        <br />
-        &nbsp;&nbsp;&nbsp;
-         
-       <font size="3" face="arial"> City* </font>
-
-        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;
-        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;
-        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;
-        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp; <font size="3" face="arial">Doctor Name*</font>
-
-         <br />
-        &nbsp;&nbsp;&nbsp;
-             <asp:DropDownList ID="DropDownList2" runat="server" Height="35px" Width="240px">
-            <asp:ListItem>Select</asp:ListItem>
-            <asp:ListItem>Ghaziabad</asp:ListItem>
-            <asp:ListItem>Delhi</asp:ListItem>
-            <asp:ListItem>Shahdra</asp:ListItem>
-            <asp:ListItem>Lucknow</asp:ListItem>
-            <asp:ListItem>Moradabad</asp:ListItem>
-            <asp:ListItem>Faridabad</asp:ListItem>
-            <asp:ListItem>Gurgaon</asp:ListItem>
-            <asp:ListItem>Noida</asp:ListItem>
-            <asp:ListItem>Hapur</asp:ListItem>
-            <asp:ListItem>Mumbai</asp:ListItem>
-            <asp:ListItem>Varanasi</asp:ListItem>
-            <asp:ListItem>Banglore</asp:ListItem>
-            <asp:ListItem>Jaipur</asp:ListItem>
-            <asp:ListItem>Goa</asp:ListItem>
-            <asp:ListItem>Vadodra</asp:ListItem>
-        </asp:DropDownList>
-        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-        <asp:TextBox ID="TextBox4" runat="server" Height="35px" Width="240px"></asp:TextBox>
-
-
-        <br />
-        <br />
-        <br />
-&nbsp;&nbsp;&nbsp; <font size="3" face="arial"> Hospital Name &amp; Address*</font><br />
-&nbsp;&nbsp;&nbsp;
-        <asp:TextBox ID="TextBox6" runat="server" Height="95px" TextMode="MultiLine" Width="240px"></asp:TextBox>
-
-
-    </fieldset>
-        <br />
-        <br />
-        <br />
-        <br />
-
-    <fieldset style="width:654px; height: 216px;">
-        <legend><font size="3" face="arial" color="#D6351E"  ><b>&nbsp Contact Details &nbsp</b></font></legend>
-         <br />
-        &nbsp;&nbsp;&nbsp;
-
-        <font size="3" face="arial">Contact Name*</font> 
-        
-        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;
-        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;
-        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-         <font size="3" face="arial">Contact Email ID*</font>
-
-
-        <br />
-        &nbsp;&nbsp;&nbsp;
-        <asp:TextBox ID="TextBox1" runat="server" Height="35px"  Width="240px"></asp:TextBox>
-        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-        &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;
-        <asp:TextBox ID="TextBox2" runat="server" Height="35px" Width="240px" TextMode="Email"></asp:TextBox>
-
-
-        <br />
-        <br />
-        <br />
-        &nbsp;&nbsp;&nbsp;
-         
-       <font size="3" face="arial"> Contact Number* </font>
-
-        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp; <font size="3" face="arial">When Required*</font>
-
-         <br />
-        &nbsp;&nbsp;&nbsp;
-        <asp:TextBox ID="TextBox3" runat="server" Height="35px" TextMode="Phone" Width="240px"></asp:TextBox>
-        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-        <asp:TextBox ID="TextBox7" runat="server" Height="35px" TextMode="Date" Width="240px"></asp:TextBox>
-
-
-        <br />
-        <br />
-        <br />
-
-
-    </fieldset>
-        <br />
-        <br />
-        <br />
-        <asp:CheckBox ID="CheckBox1" runat="server"  /><%--OnCheckedChanged="CheckBox1_CheckedChanged"--%>
-
-        <font size="2" face="arial">I confirm that all the above details are true </font>
-
-        <br />
-         </div>
-
-        <div style="height: 95px; width: 680px; margin-left: 238px; background-color:#DBDBDB ">
-           
-            <br />
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;
-            &nbsp;
-            <asp:ImageButton ID="ImageButton1" runat="server" Height="56px" ImageUrl="~/Nav/Submit.jpg" Width="185px" OnClick="ImageButton1_Click" />
-           
+        <fieldset class="form-section">
+            <legend>Patient Details</legend>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label class="form-label" for="<%= TextBox5.ClientID %>">Patient Name *</label>
+                    <asp:TextBox ID="TextBox5" runat="server" CssClass="form-control" MaxLength="100" />
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="<%= DropDownList1.ClientID %>">Blood Group *</label>
+                    <asp:DropDownList ID="DropDownList1" runat="server" CssClass="form-control" />
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="<%= DropDownList2.ClientID %>">City *</label>
+                    <asp:DropDownList ID="DropDownList2" runat="server" CssClass="form-control" />
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="<%= TextBox4.ClientID %>">Doctor Name *</label>
+                    <asp:TextBox ID="TextBox4" runat="server" CssClass="form-control" MaxLength="100" />
+                </div>
+                <div class="form-group full-width">
+                    <label class="form-label" for="<%= TextBox6.ClientID %>">Hospital Name &amp; Address *</label>
+                    <asp:TextBox ID="TextBox6" runat="server" CssClass="form-control" TextMode="MultiLine" MaxLength="500" />
+                </div>
             </div>
+        </fieldset>
 
-       <div style="height: 90px;">
+        <fieldset class="form-section">
+            <legend>Contact Details</legend>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label class="form-label" for="<%= TextBox1.ClientID %>">Contact Name *</label>
+                    <asp:TextBox ID="TextBox1" runat="server" CssClass="form-control" MaxLength="100" />
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="<%= TextBox2.ClientID %>">Contact Email ID *</label>
+                    <asp:TextBox ID="TextBox2" runat="server" CssClass="form-control" TextMode="Email" MaxLength="100" />
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="<%= TextBox3.ClientID %>">Contact Number *</label>
+                    <asp:TextBox ID="TextBox3" runat="server" CssClass="form-control" TextMode="Phone" MaxLength="20" />
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="<%= TextBox7.ClientID %>">When Required *</label>
+                    <asp:TextBox ID="TextBox7" runat="server" CssClass="form-control" TextMode="Date" />
+                </div>
+            </div>
+        </fieldset>
 
+        <div class="checkbox-row">
+            <asp:CheckBox ID="CheckBox1" runat="server" />
+            <label for="<%= CheckBox1.ClientID %>">I confirm that all the above details are true.</label>
+        </div>
 
-    </div>
+        <div class="form-actions">
+            <asp:Button ID="btnSubmit" runat="server" CssClass="btn btn-primary" Text="Submit Blood Request" OnClick="btnSubmit_Click" />
+            <a href="SearchBlood1.aspx" class="btn btn-secondary">Search Donors</a>
+        </div>
+    </section>
 </asp:Content>
-
