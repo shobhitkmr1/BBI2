@@ -1,0 +1,13 @@
+# Local SQL Server database files (excluded to prevent publishing donor data)
+App_Data/*.mdf
+App_Data/*.ldf
+
+# Visual Studio / ASP.NET build and user files
+bin/
+obj/
+packages/
+.vs/
+*.user
+*.suo
+*.sln.docstates
+Thumbs.db
